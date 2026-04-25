@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NetOps AI Game</title>
+</head>
+<body>
+  <h1>NetOps AI: Save the Network</h1>
+  <p id="stats"></p>
+  <p id="scenario"></p>
+
+  <button onclick="choose(0)">Option 1</button>
+  <button onclick="choose(1)">Option 2</button>
+  <button onclick="choose(2)">Option 3</button>
+
+<script>
+let speed=70, security=70, budget=100, round=0;
+
+const scenarios = [
+{
+q:"Network is slow",
+choices:[
+()=>{speed+=15; budget-=20;},
+()=>{speed+=5;},
+()=>{speed-=10;}
+]
+},
+{
+q:"Cyberattack detected",
+choices:[
+()=>{security+=15;},
+()=>{security-=20;},
+()=>{security+=10; budget-=10;}
+]
+}
+];
+
+function update(){
+document.getElementById("stats").innerText =
+`Speed:${speed} Security:${security} Budget:${budget}`;
+}
+
+function next(){
+if(round>=scenarios.length){
+alert("Game Over");
+return;
+}
+document.getElementById("scenario").innerText =
+scenarios[round].q;
+update();
+}
+
+function choose(i){
+scenarios[round].choices[i]();
+round++;
+next();
+}
+
+next();
+</script>
+</body>
+</html>
