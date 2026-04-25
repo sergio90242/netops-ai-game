@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 24.8.1.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "NSimSun", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre class="western">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;NetOps AI Game&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;NetOps AI: Save the Network&lt;/h1&gt;
+  &lt;p id=&quot;stats&quot;&gt;&lt;/p&gt;
+  &lt;p id=&quot;scenario&quot;&gt;&lt;/p&gt;
+
+  &lt;button onclick=&quot;choose(0)&quot;&gt;Option 1&lt;/button&gt;
+  &lt;button onclick=&quot;choose(1)&quot;&gt;Option 2&lt;/button&gt;
+  &lt;button onclick=&quot;choose(2)&quot;&gt;Option 3&lt;/button&gt;
+
+&lt;script&gt;
+let speed=70, security=70, budget=100, round=0;
+
+const scenarios = [
+{
+q:&quot;Network is slow&quot;,
+choices:[
+()=&gt;{speed+=15; budget-=20;},
+()=&gt;{speed+=5;},
+()=&gt;{speed-=10;}
+]
+},
+{
+q:&quot;Cyberattack detected&quot;,
+choices:[
+()=&gt;{security+=15;},
+()=&gt;{security-=20;},
+()=&gt;{security+=10; budget-=10;}
+]
+}
+];
+
+function update(){
+document.getElementById(&quot;stats&quot;).innerText =
+`Speed:${speed} Security:${security} Budget:${budget}`;
+}
+
+function next(){
+if(round&gt;=scenarios.length){
+alert(&quot;Game Over&quot;);
+return;
+}
+document.getElementById(&quot;scenario&quot;).innerText =
+scenarios[round].q;
+update();
+}
+
+function choose(i){
+scenarios[round].choices[i]();
+round++;
+next();
+}
+
+next();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
